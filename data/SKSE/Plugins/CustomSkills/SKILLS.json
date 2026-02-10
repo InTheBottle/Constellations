@@ -10,7 +10,6 @@
     "Smithing",
     "HeavyArmor",
     "Block",
-    { "$ref": "Constellations/HandToHand.json" },
     "TwoHanded",
     "OneHanded",
     "Marksman",
@@ -25,7 +24,6 @@
     "Conjuration",
     "Destruction",
     "Restoration",
-    "Alteration",
-    { "$ref": "Constellations/Sorcery.json" }
+    "Alteration"
   ]
 }

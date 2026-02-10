@@ -1,10 +1,6 @@
 #include "Data/ModObjectManager.h"
 #include "Hooks/Athletics.h"
 #include "Hooks/AthleticsPerks.h"
-#include "Hooks/HandToHand.h"
-#include "Hooks/HandToHandPerks.h"
-#include "Hooks/Sorcery.h"
-#include "Hooks/SorceryPerks.h"
 
 namespace
 {
@@ -75,15 +71,10 @@ extern "C" DLLEXPORT bool SKSEAPI SKSEPlugin_Load(const SKSE::LoadInterface* a_s
 	logger::info("{} v{}"sv, Plugin::NAME, Plugin::VERSION.string());
 
 	SKSE::Init(a_skse);
-	SKSE::AllocTrampoline(249);
+	SKSE::AllocTrampoline(73);
 
-	Hooks::HandToHand::WriteHooks();
 	Hooks::Athletics::WriteHooks();
-	Hooks::Sorcery::WriteHooks();
-
 	Hooks::AthleticsPerks::WriteHooks();
-	Hooks::HandToHandPerks::WriteHooks();
-	Hooks::SorceryPerks::WriteHooks();
 
 	SKSE::GetMessagingInterface()->RegisterListener(
 		[](auto msg)
